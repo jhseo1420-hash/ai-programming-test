@@ -1,5 +1,8 @@
 import pandas as pd
-df = pd.read_csv("./scores_2026.csv")
+from pathlib import Path
+
+csv_path = Path(__file__).parent / "scores_2026.csv"
+df = pd.read_csv(csv_path)
 print(df.shape) # (114, 5)
 print(df["점수"].isna().sum()) # 6 ← 빈 칸이 몇 개인가
 print(df.duplicated().sum()) # 4 ← 완전히 같은 행이 몇 개인가
